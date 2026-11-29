@@ -9,7 +9,7 @@
   <button class="docTabBtn" onclick="switchDoc('rkas_perubahan', this)"><span class="tabIcon">📁</span><span class="tabText">RKAS Perubahan</span></button>
 </div>
 
-<div class="displayBox"><div class="displayHeader"><div class="displayTitle" id="boxTitle">Dokumen RKJM (Rencana Kerja Jangka Menengah)</div><a id="downloadBtn" class="btnDownload" href="assets/RKJM.pdf" target="_blank" download>Unduh PDF ↗</a></div><div class="pdfContainer"><iframe id="pdfFrame" class="pdfViewer" src="assets/RKJM.pdf" type="application/pdf"></iframe></div></div><div class="actionRow"><a class="actionLink" href="pkks.html">← Kembali ke Daftar PKKS</a></div></section></main><footer><div class="wrap"><b>SDN 01 DEMANGAN</b><span>© 2026 · SDN 01 Demangan V31</span></div></footer><script>
+<div class="displayBox"><div class="displayHeader"><div class="displayTitle" id="boxTitle">Dokumen RKJM (Rencana Kerja Jangka Menengah)</div><a id="downloadBtn" class="btnDownload" href="assets/RKJM.pdf" target="_blank" download>Unduh PDF ↗</a></div><div class="pdfContainer"><iframe id="pdfFrame" class="pdfViewer" title="RKJM, RKT, RKAS & RKAS Perubahan"></iframe></div></div><div class="actionRow"><a class="actionLink" href="pkks.html">← Kembali ke Daftar PKKS</a></div></section></main><footer><div class="wrap"><b>SDN 01 DEMANGAN</b><span>© 2026 · SDN 01 Demangan V31</span></div></footer><script>
 const docData = {
   rkjm: { title: 'Dokumen RKJM (Rencana Kerja Jangka Menengah)', file: 'assets/RKJM.pdf' },
   rkt: { title: 'Dokumen RKT (Rencana Kerja Tahunan)', file: 'assets/RKT.pdf' },
@@ -17,13 +17,25 @@ const docData = {
   rkas_perubahan: { title: 'Dokumen RKAS Perubahan', file: 'assets/RKAS-perubahan.pdf' }
 };
 
+function getViewerUrl(pdfUrl) {
+  let fullUrl = pdfUrl;
+  if (!pdfUrl.startsWith('http')) {
+    fullUrl = window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1) + pdfUrl;
+  }
+  return "https://mozilla.github.io/pdf.js/web/viewer.html?file=" + encodeURIComponent(fullUrl);
+}
+
 function switchDoc(type, btn) {
   document.querySelectorAll('.docTabBtn').forEach(b => b.classList.remove('active'));
   if(btn) btn.classList.add('active');
   
   const target = docData[type];
   document.getElementById('boxTitle').innerText = target.title;
-  document.getElementById('pdfFrame').src = target.file;
+  document.getElementById('pdfFrame').src = getViewerUrl(target.file);
   document.getElementById('downloadBtn').href = target.file;
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  switchDoc('rkjm', document.querySelector('.docTabBtn.active'));
+});
 </script><script src="script.js"></script></body></html>
