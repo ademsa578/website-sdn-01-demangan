@@ -94,6 +94,14 @@ const sdmData = {
   }
 };
 
+function getViewerUrl(pdfUrl) {
+  let fullUrl = pdfUrl;
+  if (!pdfUrl.startsWith('http')) {
+    fullUrl = window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1) + pdfUrl;
+  }
+  return "https://mozilla.github.io/pdf.js/web/viewer.html?file=" + encodeURIComponent(fullUrl);
+}
+
 function switchSDM(key, btn) {
   document.querySelectorAll('.docTabBtn').forEach(b => b.classList.remove('active'));
   if(btn) btn.classList.add('active');
@@ -110,7 +118,7 @@ function switchSDM(key, btn) {
     card.innerHTML = `
       <div class="pdfItemTitle">${item.name}</div>
       <div class="pdfContainer">
-        <iframe class="pdfViewer" src="${item.url}" type="application/pdf"></iframe>
+        <iframe class="pdfViewer" src="${getViewerUrl(item.url)}" title="${item.name}"></iframe>
       </div>
       <a class="btnDownload" href="${item.url}" target="_blank" download>Unduh PDF ↗</a>
     `;
