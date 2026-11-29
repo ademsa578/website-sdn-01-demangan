@@ -43,7 +43,7 @@
     <a id="downloadBtn" class="btnDownload" href="assets/supervisi/pra/Sri_Lestari_Guru_Kelas_1.pdf" target="_blank" download>Unduh PDF ↗</a>
   </div>
   <div class="pdfContainer">
-    <iframe id="pdfFrame" class="pdfViewer" src="assets/supervisi/pra/Sri_Lestari_Guru_Kelas_1.pdf" type="application/pdf"></iframe>
+    <iframe id="pdfFrame" class="pdfViewer" title="Dokumen Pra-Observasi Supervisi Guru"></iframe>
   </div>
 </div>
 
@@ -89,14 +89,26 @@ const guruData = {
   }
 };
 
+function getViewerUrl(pdfUrl) {
+  let fullUrl = pdfUrl;
+  if (!pdfUrl.startsWith('http')) {
+    fullUrl = window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1) + pdfUrl;
+  }
+  return "https://mozilla.github.io/pdf.js/web/viewer.html?file=" + encodeURIComponent(fullUrl);
+}
+
 function switchGuru(type, btn) {
   document.querySelectorAll('.docTabBtn').forEach(b => b.classList.remove('active'));
   if(btn) btn.classList.add('active');
   
   const target = guruData[type];
   document.getElementById('boxTitle').innerText = target.title;
-  document.getElementById('pdfFrame').src = target.file;
+  document.getElementById('pdfFrame').src = getViewerUrl(target.file);
   document.getElementById('downloadBtn').href = target.file;
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  switchGuru('sri', document.querySelector('.docTabBtn.active'));
+});
 </script>
 <script src="script.js"></script></body></html>
