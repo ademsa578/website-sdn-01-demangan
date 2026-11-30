@@ -11,9 +11,8 @@
 .photoThumbWrapper{width:100%;height:205px;background:#f8fafc;overflow:hidden;position:relative;flex-shrink:0}
 .photoThumb{width:100%;height:100%;object-fit:cover;transition:.3s;display:block}
 .photoCard:hover .photoThumb{transform:scale(1.05)}
-.photoBody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;background:white;flex:1}
-.photoCaption{font-weight:800;font-size:14px;color:#0f172a;text-align:left}
-.photoDesc{font-size:13px;line-height:1.55;color:#475569;text-align:left;margin:0}
+.photoBody{padding:14px 16px 16px;display:flex;align-items:flex-start;background:white;flex:1}
+.photoDesc{font-size:13.5px;font-weight:600;line-height:1.6;color:#1e293b;text-align:left;margin:0}
 
 /* Grid Video (YouTube, TikTok, Instagram) */
 .videoSectionWrapper{display:flex;flex-direction:column;align-items:center;gap:32px;margin-bottom:40px}
@@ -25,13 +24,14 @@
 .videoCard iframe{width:100%;border-radius:12px;border:none}
 
 /* Lightbox Modal Viewer Gambar */
-.lightbox{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,23,42,0.9);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;opacity:0;pointer-events:none;transition:.3s;padding:20px;box-sizing:border-box}
-.lightbox.active{opacity:1;pointer-events:auto}
-.lightboxContent{max-width:92%;max-height:68vh;border-radius:12px;box-shadow:0 20px 40px rgba(0,0,0,0.5);object-fit:contain;background:white}
-.lightboxMeta{max-width:680px;margin-top:14px;text-align:center}
-.lightboxCaption{color:white;font:800 clamp(16px,2vw,20px) Manrope,sans-serif}
-.lightboxDesc{color:#e2e8f0;font-size:14px;line-height:1.6;margin-top:6px}
-.lightboxClose{position:absolute;top:18px;right:20px;background:white;color:#0f172a;border:none;width:40px;height:40px;border-radius:50%;font-size:22px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,0.3);transition:.2s}
+.lightbox{position:fixed;inset:0;width:100%;height:100%;background:rgba(15,23,42,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease;padding:20px;box-sizing:border-box}
+.lightbox.active{opacity:1;visibility:visible;pointer-events:auto}
+.lightboxContent{max-width:92vw;max-height:70vh;width:auto;height:auto;border-radius:12px;box-shadow:0 24px 48px rgba(0,0,0,0.6);object-fit:contain;background:white;transform:scale(0.84);transition:transform .3s cubic-bezier(0.22,1,0.36,1)}
+.lightbox.active .lightboxContent{transform:scale(1)}
+.lightboxMeta{max-width:720px;margin-top:16px;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .28s ease .06s,transform .28s ease .06s}
+.lightbox.active .lightboxMeta{opacity:1;transform:translateY(0)}
+.lightboxDesc{color:#f8fafc;font-size:15px;font-weight:600;line-height:1.65;margin:0}
+.lightboxClose{position:absolute;top:18px;right:20px;background:white;color:#0f172a;border:none;width:42px;height:42px;border-radius:50%;font-size:24px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);transition:.2s;z-index:10000}
 .lightboxClose:hover{background:#087f68;color:white}
 
 .actionRow{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
@@ -39,72 +39,64 @@
 .actionLink.primary{background:#087f68;color:white}
 .actionLink.secondary{background:#eef2f7;color:#334155}
 
-@media(max-width:768px){.pkksWrap{padding:24px 14px 48px}.photoGrid{grid-template-columns:1fr}.youtubeContainer{padding:14px}.actionRow .actionLink{flex:1 1 100%}}
+@media(max-width:768px){.pkksWrap{padding:24px 14px 48px}.photoGrid{grid-template-columns:1fr}.youtubeContainer{padding:14px}.lightboxContent{max-width:95vw;max-height:65vh}.actionRow .actionLink{flex:1 1 100%}}
 </style></head><body><div class="announcement"><span>✦ SDN 01 DEMANGAN</span><span>Smart School • Karakter • Prestasi</span></div><header><div class="nav"><a class="brand" href="index.html"><span class="brandMark"><img alt="Logo SDN 01 Demangan" src="assets/logo.jpg"></span><div><b>SDN 01 DEMANGAN</b><small>SMART SCHOOL</small></div></a><button id="menu">☰</button><nav class="siteNav"><a data-page="home" href="index.html">Home</a><a data-page="profil" href="profil.html">Profil</a><a data-page="program" href="program.html">Program</a><a data-page="ekstrakurikuler" href="ekstrakurikuler.html">Ekstrakurikuler</a><a data-page="berita" href="berita.html">Berita</a><a data-page="prestasi" href="prestasi.html">Prestasi</a><a class="active" data-page="pkks" href="pkks.html">PKKS</a><a data-page="galeri" href="galeri.html">Galeri</a></nav><a class="navbtn" href="kontak.html">Kontak ↗</a></div></header><main><section class="pkksWrap"><div class="crumb"><a href="index.html">Beranda</a> / <a href="pkks.html">PKKS</a> / <a href="pkks-01-kepribadian-dan-sosial.html">Komponen 01</a> / Indikator 01.7</div><div class="pageEyebrow">PKKS · Komponen 01 (Kepribadian dan Sosial)</div><h1 class="pageTitle">Dokumen Pelaksanaan Kerja Sama (01.7)</h1><p class="pageLead">Dokumentasi foto dan video bukti pelaksanaan kerja sama SDN 01 Demangan.</p>
 
 <!-- Bagian 1: Galeri Foto Dokumentasi Kerja Sama -->
 <div class="sectionSubHeader">📸 Dokumentasi Foto Kerja Sama</div>
 <div class="photoGrid">
-  <div class="photoCard" onclick="openLightbox('assets/manajemen/01.7/kerjasama_1.jpeg', 'Foto 1', 'Sosialisasi Program Kembang Krambil di TK Sidorejo 01.')">
-    <div class="photoThumbWrapper"><img class="photoThumb" src="assets/manajemen/01.7/kerjasama_1.jpeg" alt="Foto 1"></div>
+  <div class="photoCard" onclick="openLightbox('assets/manajemen/01.7/kerjasama_1.jpeg', 'Sosialisasi Program Kembang Krambil di TK Sidorejo 01.')">
+    <div class="photoThumbWrapper"><img class="photoThumb" src="assets/manajemen/01.7/kerjasama_1.jpeg" alt="Sosialisasi Program Kembang Krambil di TK Sidorejo 01."></div>
     <div class="photoBody">
-      <div class="photoCaption">Foto 1</div>
       <p class="photoDesc">Sosialisasi Program Kembang Krambil di TK Sidorejo 01.</p>
     </div>
   </div>
 
-  <div class="photoCard" onclick="openLightbox('assets/manajemen/01.7/kerjasama_2.jpg', 'Foto 2', 'Pendampingan siswa menanam dan merawat tanaman bersama Kelurahan Demangan.')">
-    <div class="photoThumbWrapper"><img class="photoThumb" src="assets/manajemen/01.7/kerjasama_2.jpg" alt="Foto 2"></div>
+  <div class="photoCard" onclick="openLightbox('assets/manajemen/01.7/kerjasama_2.jpg', 'Pendampingan siswa menanam dan merawat tanaman bersama Kelurahan Demangan.')">
+    <div class="photoThumbWrapper"><img class="photoThumb" src="assets/manajemen/01.7/kerjasama_2.jpg" alt="Pendampingan siswa menanam dan merawat tanaman bersama Kelurahan Demangan."></div>
     <div class="photoBody">
-      <div class="photoCaption">Foto 2</div>
       <p class="photoDesc">Pendampingan siswa menanam dan merawat tanaman bersama Kelurahan Demangan.</p>
     </div>
   </div>
 
-  <div class="photoCard" onclick="openLightbox('assets/manajemen/01.7/kerjasama_3.jpeg', 'Foto 3', 'Pelaksanaan imunisasi siswa oleh Puskesmas Demangan.')">
-    <div class="photoThumbWrapper"><img class="photoThumb" src="assets/manajemen/01.7/kerjasama_3.jpeg" alt="Foto 3"></div>
+  <div class="photoCard" onclick="openLightbox('assets/manajemen/01.7/kerjasama_3.jpeg', 'Pelaksanaan imunisasi siswa oleh Puskesmas Demangan.')">
+    <div class="photoThumbWrapper"><img class="photoThumb" src="assets/manajemen/01.7/kerjasama_3.jpeg" alt="Pelaksanaan imunisasi siswa oleh Puskesmas Demangan."></div>
     <div class="photoBody">
-      <div class="photoCaption">Foto 3</div>
       <p class="photoDesc">Pelaksanaan imunisasi siswa oleh Puskesmas Demangan.</p>
     </div>
   </div>
 
-  <div class="photoCard" onclick="openLightbox('assets/manajemen/01.7/kerjasama_4.jpeg', 'Foto 4', 'Rapat bulanan bersama Komite Sekolah.')">
-    <div class="photoThumbWrapper"><img class="photoThumb" src="assets/manajemen/01.7/kerjasama_4.jpeg" alt="Foto 4"></div>
+  <div class="photoCard" onclick="openLightbox('assets/manajemen/01.7/kerjasama_4.jpeg', 'Rapat bulanan bersama Komite Sekolah.')">
+    <div class="photoThumbWrapper"><img class="photoThumb" src="assets/manajemen/01.7/kerjasama_4.jpeg" alt="Rapat bulanan bersama Komite Sekolah."></div>
     <div class="photoBody">
-      <div class="photoCaption">Foto 4</div>
       <p class="photoDesc">Rapat bulanan bersama Komite Sekolah.</p>
     </div>
   </div>
 
-  <div class="photoCard" onclick="openLightbox('assets/manajemen/01.7/kerjasama_5.jpeg', 'Foto 5', 'Kerja sama penanaman tumbuhan metapro bersama mitra sekolah.')">
-    <div class="photoThumbWrapper"><img class="photoThumb" src="assets/manajemen/01.7/kerjasama_5.jpeg" alt="Foto 5"></div>
+  <div class="photoCard" onclick="openLightbox('assets/manajemen/01.7/kerjasama_5.jpeg', 'Kerja sama penanaman tumbuhan metapro bersama mitra sekolah.')">
+    <div class="photoThumbWrapper"><img class="photoThumb" src="assets/manajemen/01.7/kerjasama_5.jpeg" alt="Kerja sama penanaman tumbuhan metapro bersama mitra sekolah."></div>
     <div class="photoBody">
-      <div class="photoCaption">Foto 5</div>
       <p class="photoDesc">Kerja sama penanaman tumbuhan metapro bersama mitra sekolah.</p>
     </div>
   </div>
 
-  <div class="photoCard" onclick="openLightbox('assets/manajemen/01.7/kerjasama_6.jpeg', 'Foto 6', 'Sosialisasi Adiwiyata Nasional menuju Sekolah Adiwiyata Mandiri.')">
-    <div class="photoThumbWrapper"><img class="photoThumb" src="assets/manajemen/01.7/kerjasama_6.jpeg" alt="Foto 6"></div>
+  <div class="photoCard" onclick="openLightbox('assets/manajemen/01.7/kerjasama_6.jpeg', 'Sosialisasi Adiwiyata Nasional menuju Sekolah Adiwiyata Mandiri.')">
+    <div class="photoThumbWrapper"><img class="photoThumb" src="assets/manajemen/01.7/kerjasama_6.jpeg" alt="Sosialisasi Adiwiyata Nasional menuju Sekolah Adiwiyata Mandiri."></div>
     <div class="photoBody">
-      <div class="photoCaption">Foto 6</div>
       <p class="photoDesc">Sosialisasi Adiwiyata Nasional menuju Sekolah Adiwiyata Mandiri.</p>
     </div>
   </div>
 
-  <div class="photoCard" onclick="openLightbox('assets/manajemen/01.7/kerjasama_7.jpeg', 'Foto 7', 'Pelaksanaan imunisasi siswa oleh Puskesmas Demangan.')">
-    <div class="photoThumbWrapper"><img class="photoThumb" src="assets/manajemen/01.7/kerjasama_7.jpeg" alt="Foto 7"></div>
+  <div class="photoCard" onclick="openLightbox('assets/manajemen/01.7/kerjasama_7.jpeg', 'Pelaksanaan imunisasi siswa oleh Puskesmas Demangan.')">
+    <div class="photoThumbWrapper"><img class="photoThumb" src="assets/manajemen/01.7/kerjasama_7.jpeg" alt="Pelaksanaan imunisasi siswa oleh Puskesmas Demangan."></div>
     <div class="photoBody">
-      <div class="photoCaption">Foto 7</div>
       <p class="photoDesc">Pelaksanaan imunisasi siswa oleh Puskesmas Demangan.</p>
     </div>
   </div>
 
-  <div class="photoCard" onclick="openLightbox('assets/manajemen/01.7/kerjasama_8.jpeg', 'Foto 8', 'Penyerahan bantuan tanaman dari Komite Sekolah kepada sekolah.')">
-    <div class="photoThumbWrapper"><img class="photoThumb" src="assets/manajemen/01.7/kerjasama_8.jpeg" alt="Foto 8"></div>
+  <div class="photoCard" onclick="openLightbox('assets/manajemen/01.7/kerjasama_8.jpeg', 'Penyerahan bantuan tanaman dari Komite Sekolah kepada sekolah.')">
+    <div class="photoThumbWrapper"><img class="photoThumb" src="assets/manajemen/01.7/kerjasama_8.jpeg" alt="Penyerahan bantuan tanaman dari Komite Sekolah kepada sekolah."></div>
     <div class="photoBody">
-      <div class="photoCaption">Foto 8</div>
       <p class="photoDesc">Penyerahan bantuan tanaman dari Komite Sekolah kepada sekolah.</p>
     </div>
   </div>
@@ -144,8 +136,7 @@
   <button class="lightboxClose" type="button" onclick="closeLightbox()" aria-label="Tutup">&times;</button>
   <img id="lightboxImg" class="lightboxContent" src="" alt="Zoom Image" onclick="event.stopPropagation()">
   <div class="lightboxMeta" onclick="event.stopPropagation()">
-    <div id="lightboxCaptionText" class="lightboxCaption"></div>
-    <div id="lightboxDescText" class="lightboxDesc"></div>
+    <p id="lightboxDescText" class="lightboxDesc"></p>
   </div>
 </div>
 
@@ -156,20 +147,26 @@
 </section></main><footer><div class="wrap"><b>SDN 01 DEMANGAN</b><span>© 2026 · SDN 01 Demangan V31</span></div></footer>
 
 <script>
-function openLightbox(imgSrc, captionText, descText) {
+function openLightbox(imgSrc, descText) {
   const modal = document.getElementById('lightboxModal');
   const img = document.getElementById('lightboxImg');
-  const caption = document.getElementById('lightboxCaptionText');
   const desc = document.getElementById('lightboxDescText');
   img.src = imgSrc;
-  caption.innerText = captionText;
   desc.innerText = descText || '';
   modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
 }
 
 function closeLightbox() {
   const modal = document.getElementById('lightboxModal');
   modal.classList.remove('active');
+  document.body.style.overflow = '';
 }
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeLightbox();
+  }
+});
 </script>
 <script src="script.js"></script></body></html>
