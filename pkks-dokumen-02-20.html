@@ -1,118 +1,311 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Evaluasi dan Tindak Lanjut Kegiatan Kesiswaan (02.20) — SDN 01 Demangan</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"><link href="style.css" rel="stylesheet"><style>
-.pkksWrap{max-width:1200px;margin:auto;padding:32px 22px 60px}.crumb{font-size:14px;color:#64748b;margin-bottom:18px}.crumb a{color:#087f68;text-decoration:none}.pageEyebrow{color:#087f68;font-weight:800;letter-spacing:.12em;font-size:12px;text-transform:uppercase}.pageTitle{font:800 clamp(24px,3.5vw,36px) Manrope,sans-serif;line-height:1.2;margin:8px 0 8px}.pageLead{color:#64748b;margin-bottom:28px;line-height:1.6}
+.pkksWrap{max-width:1200px;margin:auto;padding:32px 22px 60px}.crumb{font-size:14px;color:#64748b;margin-bottom:18px;line-height:1.5}.crumb a{color:#087f68;text-decoration:none}.pageEyebrow{color:#087f68;font-weight:800;letter-spacing:.12em;font-size:12px;text-transform:uppercase}.pageTitle{font:800 clamp(24px,3.5vw,36px) Manrope,sans-serif;line-height:1.2;margin:8px 0 8px;color:#0f172a}.pageLead{color:#64748b;margin-bottom:28px;line-height:1.6}
 
 /* Tab Navigation Buttons */
-.categoryTabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
-.catBtn{background:white;border:2px solid #cbd5e1;border-radius:12px;padding:12px 20px;font-weight:700;color:#334155;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:8px;font-size:14px}
+.categoryTabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.catBtn{background:white;border:2px solid #cbd5e1;border-radius:12px;padding:12px 18px;font-weight:700;color:#334155;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:8px;font-size:14px}
 .catBtn:hover{border-color:#087f68;color:#087f68}
 .catBtn.active{background:#087f68;border-color:#087f68;color:white;box-shadow:0 4px 12px rgba(8,127,104,0.25)}
-
-/* Gallery Grid */
-.photoGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;min-height:300px}
-.photoCard{background:#f8fafc;border:1px solid #cbd5e1;border-radius:14px;overflow:hidden;box-shadow:0 4px 12px #0f172a08;cursor:pointer;transition:.2s;aspect-ratio:4/3;position:relative}
-.photoCard:hover{transform:translateY(-4px);border-color:#087f68;box-shadow:0 12px 24px #087f6820}
-.photoThumb{width:100%;height:100%;object-fit:cover;transition:.3s}
-.photoCard:hover .photoThumb{transform:scale(1.05)}
 
 /* Category Group Switcher (Default Hidden, Display Active Only) */
 .programGroup{display:none}
 .programGroup.active{display:block}
 
-/* Lightbox Modal (Clean View) */
-.lightbox{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,23,42,0.92);display:flex;align-items:center;justify-content:center;z-index:9999;opacity:0;pointer-events:none;transition:.3s;padding:20px}
-.lightbox.active{opacity:1;pointer-events:auto}
-.lightboxContent{max-width:92%;max-height:88vh;border-radius:12px;box-shadow:0 20px 40px rgba(0,0,0,0.6);object-fit:contain;background:white}
-.lightboxClose{position:absolute;top:20px;right:30px;background:white;color:#0f172a;border:none;width:42px;height:42px;border-radius:50%;font-size:24px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.3);transition:.2s}
+/* Program Header & Evaluation / Follow-up Cards */
+.programHeader{margin-bottom:20px}
+.programTitle{font:800 clamp(20px,2.5vw,26px) Manrope,sans-serif;color:#0f172a;margin:0 0 16px;padding-left:12px;border-left:4px solid #087f68}
+.reviewGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:28px}
+.reviewBox{background:white;border:1px solid #cbd5e1;border-radius:16px;padding:18px 20px;box-shadow:0 8px 20px #0f172a08}
+.reviewLabel{font:800 13px Manrope,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#087f68;margin-bottom:8px;display:block}
+.reviewText{font-size:14px;line-height:1.7;color:#1e293b;margin:0;text-align:left}
+
+/* Gallery Grid */
+.sectionSubHeader{font:800 18px Manrope,sans-serif;color:#0f172a;margin:0 0 16px;display:flex;align-items:center;gap:10px;border-left:4px solid #087f68;padding-left:12px}
+.photoGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;min-height:240px}
+.photoCard{background:white;border:1px solid #cbd5e1;border-radius:16px;overflow:hidden;box-shadow:0 10px 25px #0f172a0a;cursor:pointer;transition:.2s;display:flex;flex-direction:column}
+.photoCard:hover{transform:translateY(-4px);border-color:#087f68;box-shadow:0 15px 30px #087f6815}
+.photoThumbWrapper{width:100%;aspect-ratio:4/3;background:#f8fafc;overflow:hidden;position:relative;flex-shrink:0}
+.photoThumb{width:100%;height:100%;object-fit:cover;transition:.3s;display:block}
+.photoCard:hover .photoThumb{transform:scale(1.05)}
+.photoBody{padding:14px 16px 16px;display:flex;align-items:flex-start;background:white;flex:1}
+.photoDesc{font-size:13.5px;font-weight:600;line-height:1.6;color:#1e293b;text-align:left;margin:0}
+
+/* Lightbox Modal Viewer */
+.lightbox{position:fixed;inset:0;width:100%;height:100%;background:rgba(15,23,42,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease;padding:20px;box-sizing:border-box}
+.lightbox.active{opacity:1;visibility:visible;pointer-events:auto}
+.lightboxContent{max-width:92vw;max-height:70vh;width:auto;height:auto;border-radius:12px;box-shadow:0 24px 48px rgba(0,0,0,0.6);object-fit:contain;background:white;transform:scale(0.84);transition:transform .3s cubic-bezier(0.22,1,0.36,1)}
+.lightbox.active .lightboxContent{transform:scale(1)}
+.lightboxMeta{max-width:720px;margin-top:16px;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .28s ease .06s,transform .28s ease .06s}
+.lightbox.active .lightboxMeta{opacity:1;transform:translateY(0)}
+.lightboxDesc{color:#f8fafc;font-size:15px;font-weight:600;line-height:1.65;margin:0}
+.lightboxClose{position:absolute;top:18px;right:20px;background:white;color:#0f172a;border:none;width:42px;height:42px;border-radius:50%;font-size:24px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);transition:.2s;z-index:10000}
 .lightboxClose:hover{background:#087f68;color:white}
 
 .actionRow{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
-.actionLink{display:inline-block;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px}
+.actionLink{display:inline-block;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px;text-align:center}
 .actionLink.primary{background:#087f68;color:white}
 .actionLink.secondary{background:#eef2f7;color:#334155}
 
-@media(max-width:600px){.pkksWrap{padding-top:24px}.catBtn{width:100%;justify-content:center}}
-</style></head><body><div class="announcement"><span>✦ SDN 01 DEMANGAN</span><span>Smart School • Karakter • Prestasi</span></div><header><div class="nav"><a class="brand" href="index.html"><span class="brandMark"><img alt="Logo SDN 01 Demangan" src="assets/logo.jpg"></span><div><b>SDN 01 DEMANGAN</b><small>SMART SCHOOL</small></div></a><button id="menu">☰</button><nav class="siteNav"><a data-page="home" href="index.html">Home</a><a data-page="profil" href="profil.html">Profil</a><a data-page="program" href="program.html">Program</a><a data-page="ekstrakurikuler" href="ekstrakurikuler.html">Ekstrakurikuler</a><a data-page="berita" href="berita.html">Berita</a><a data-page="prestasi" href="prestasi.html">Prestasi</a><a class="active" data-page="pkks" href="pkks.html">PKKS</a><a data-page="galeri" href="galeri.html">Galeri</a></nav><a class="navbtn" href="kontak.html">Kontak ↗</a></div></header><main><section class="pkksWrap"><div class="crumb"><a href="index.html">Beranda</a> / <a href="pkks.html">PKKS</a> / <a href="pkks-02-kepemimpinan-pembelajaran.html">Komponen 02</a> / Indikator 02.20</div><div class="pageEyebrow">PKKS · Komponen 02 (Kepemimpinan Pembelajaran)</div><h1 class="pageTitle">Evaluasi dan Tindak Lanjut Kegiatan Kesiswaan (02.20)</h1><p class="pageLead">Pilih salah satu program atau kegiatan kesiswaan di bawah ini untuk menampilkan dokumentasi evaluasi dan tindak lanjut fotonya secara khusus.</p>
+@media(max-width:768px){.pkksWrap{padding:24px 14px 48px}.catBtn{width:100%;justify-content:center}.reviewGrid{grid-template-columns:1fr}.photoGrid{grid-template-columns:1fr}.lightboxContent{max-width:95vw;max-height:65vh}.actionRow .actionLink{flex:1 1 100%}}
+</style></head><body><div class="announcement"><span>✦ SDN 01 DEMANGAN</span><span>Smart School • Karakter • Prestasi</span></div><header><div class="nav"><a class="brand" href="index.html"><span class="brandMark"><img alt="Logo SDN 01 Demangan" src="assets/logo.jpg"></span><div><b>SDN 01 DEMANGAN</b><small>SMART SCHOOL</small></div></a><button id="menu">☰</button><nav class="siteNav"><a data-page="home" href="index.html">Home</a><a data-page="profil" href="profil.html">Profil</a><a data-page="program" href="program.html">Program</a><a data-page="ekstrakurikuler" href="ekstrakurikuler.html">Ekstrakurikuler</a><a data-page="berita" href="berita.html">Berita</a><a data-page="prestasi" href="prestasi.html">Prestasi</a><a class="active" data-page="pkks" href="pkks.html">PKKS</a><a data-page="galeri" href="galeri.html">Galeri</a></nav><a class="navbtn" href="kontak.html">Kontak ↗</a></div></header><main><section class="pkksWrap"><div class="crumb"><a href="index.html">Beranda</a> / <a href="pkks.html">PKKS</a> / <a href="pkks-02-kepemimpinan-pembelajaran.html">Komponen 02</a> / Indikator 02.20</div><div class="pageEyebrow">PKKS · Komponen 02 (Kepemimpinan Pembelajaran)</div><h1 class="pageTitle">Evaluasi dan Tindak Lanjut Kegiatan Kesiswaan (02.20)</h1><p class="pageLead">Pilih salah satu program atau kegiatan kesiswaan di bawah ini untuk menampilkan evaluasi, tindak lanjut, dan dokumentasi fotonya secara khusus.</p>
 
 <!-- Tombol Navigasi Tab Program -->
 <div class="categoryTabs">
-  <button class="catBtn active" onclick="switchProgram('Kembang_Krambil', this)">🌾 Kembang Krambil</button>
-  <button class="catBtn" onclick="switchProgram('Bis_Kota', this)">🚌 Bis Kota</button>
-  <button class="catBtn" onclick="switchProgram('Kaca_Bening_Mari_Dong', this)">📖 Kaca Bening Mari Dong</button>
-  <button class="catBtn" onclick="switchProgram('Adiwiyata', this)">🌱 Adiwiyata</button>
-  <button class="catBtn" onclick="switchProgram('Jumat_Bersih', this)">✨ Jumat Bersih</button>
-  <button class="catBtn" onclick="switchProgram('Pramuka', this)">⚜️ Pramuka</button>
+  <button class="catBtn active" type="button" onclick="switchProgram('Kembang_Krambil', this)">🌾 Kembang Krambil</button>
+  <button class="catBtn" type="button" onclick="switchProgram('Bis_Kota', this)">🚌 Bis Kota</button>
+  <button class="catBtn" type="button" onclick="switchProgram('Kaca_Bening_Mari_Dong', this)">📖 Kaca Bening Mari Dong</button>
+  <button class="catBtn" type="button" onclick="switchProgram('Adiwiyata', this)">🌱 Adiwiyata</button>
+  <button class="catBtn" type="button" onclick="switchProgram('Jumat_Bersih', this)">✨ Jumat Bersih</button>
+  <button class="catBtn" type="button" onclick="switchProgram('Pramuka', this)">⚜️ Pramuka</button>
 </div>
 
 <!-- 1. Kembang Krambil -->
 <div id="Kembang_Krambil" class="programGroup active">
+  <div class="programHeader">
+    <h2 class="programTitle">Kembang Krambil</h2>
+    <div class="reviewGrid">
+      <div class="reviewBox">
+        <span class="reviewLabel">Evaluasi</span>
+        <p class="reviewText">Kegiatan Kembang Krambil telah terlaksana dengan baik melalui berbagai kegiatan, mulai dari perlombaan antarkelas nembang Jawa, praktik tembang Jawa bersama peserta didik, hingga sosialisasi program di lingkungan TK, SD, dan masyarakat. Peserta didik serta masyarakat menunjukkan antusiasme yang positif dalam mengikuti kegiatan. Program ini menjadi salah satu upaya sekolah dalam mengenalkan, menjaga, dan melestarikan budaya Jawa. Namun, pelaksanaan kegiatan dan sosialisasi masih perlu terus ditingkatkan agar jangkauan pengenalan budaya lokal semakin luas dan manfaatnya dapat dirasakan oleh berbagai kalangan.</p>
+      </div>
+      <div class="reviewBox">
+        <span class="reviewLabel">Tindak Lanjut</span>
+        <p class="reviewText">Kegiatan Kembang Krambil akan terus dikembangkan melalui pelaksanaan latihan dan pembiasaan nembang Jawa secara rutin, penyelenggaraan perlombaan antarkelas, serta pengenalan tembang tradisional kepada peserta didik sejak dini. Sosialisasi program juga akan diperluas ke lembaga pendidikan lainnya sebagai bentuk pelestarian budaya daerah dan penguatan karakter cinta budaya lokal.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sectionSubHeader">📸 Dokumentasi Foto</div>
   <div class="photoGrid">
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kembang_Krambil/foto_01.JPG')"><img class="photoThumb" src="assets/kurikulum/Kembang_Krambil/foto_01.JPG" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kembang_Krambil/foto_02.JPG')"><img class="photoThumb" src="assets/kurikulum/Kembang_Krambil/foto_02.JPG" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kembang_Krambil/foto_03.PNG')"><img class="photoThumb" src="assets/kurikulum/Kembang_Krambil/foto_03.PNG" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kembang_Krambil/foto_04.PNG')"><img class="photoThumb" src="assets/kurikulum/Kembang_Krambil/foto_04.PNG" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kembang_Krambil/foto_05.jpeg')"><img class="photoThumb" src="assets/kurikulum/Kembang_Krambil/foto_05.jpeg" alt="Dokumentasi"></div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kembang_Krambil/foto_01.JPG', 'Pelaksanaan lomba antarkelas nembang Jawa sebagai bentuk apresiasi terhadap kemampuan peserta didik dalam mengenal, melestarikan, dan menampilkan kesenian tradisional daerah.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Kembang_Krambil/foto_01.JPG" alt="Pelaksanaan lomba antarkelas nembang Jawa"></div>
+      <div class="photoBody"><p class="photoDesc">Pelaksanaan lomba antarkelas nembang Jawa sebagai bentuk apresiasi terhadap kemampuan peserta didik dalam mengenal, melestarikan, dan menampilkan kesenian tradisional daerah.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kembang_Krambil/foto_02.JPG', 'Dokumentasi kebersamaan para peserta dan pendamping setelah pelaksanaan lomba nembang Jawa yang menjadi bagian dari upaya menumbuhkan kecintaan terhadap budaya lokal.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Kembang_Krambil/foto_02.JPG" alt="Kebersamaan peserta dan pendamping lomba nembang Jawa"></div>
+      <div class="photoBody"><p class="photoDesc">Dokumentasi kebersamaan para peserta dan pendamping setelah pelaksanaan lomba nembang Jawa yang menjadi bagian dari upaya menumbuhkan kecintaan terhadap budaya lokal.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kembang_Krambil/foto_03.PNG', 'Ibu Sini memperkenalkan dan mempraktikkan tembang Jawa di hadapan peserta didik sebagai upaya mengenalkan kekayaan budaya daerah melalui pembelajaran yang menarik.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Kembang_Krambil/foto_03.PNG" alt="Ibu Sini mempraktikkan tembang Jawa"></div>
+      <div class="photoBody"><p class="photoDesc">Ibu Sini memperkenalkan dan mempraktikkan tembang Jawa di hadapan peserta didik sebagai upaya mengenalkan kekayaan budaya daerah melalui pembelajaran yang menarik.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kembang_Krambil/foto_04.PNG', 'Bu Tari memandu kegiatan nembang Jawa bersama peserta didik dengan mengajak mereka mengenal, mempelajari, dan melantunkan tembang tradisional secara bersama-sama.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Kembang_Krambil/foto_04.PNG" alt="Bu Tari memandu kegiatan nembang Jawa"></div>
+      <div class="photoBody"><p class="photoDesc">Bu Tari memandu kegiatan nembang Jawa bersama peserta didik dengan mengajak mereka mengenal, mempelajari, dan melantunkan tembang tradisional secara bersama-sama.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kembang_Krambil/foto_05.jpeg', 'Sosialisasi program Kembang Krambil di TK Sidorejo 01 sebagai bentuk pengenalan dan penanaman kecintaan terhadap budaya Jawa sejak usia dini.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Kembang_Krambil/foto_05.jpeg" alt="Sosialisasi program Kembang Krambil di TK Sidorejo 01"></div>
+      <div class="photoBody"><p class="photoDesc">Sosialisasi program Kembang Krambil di TK Sidorejo 01 sebagai bentuk pengenalan dan penanaman kecintaan terhadap budaya Jawa sejak usia dini.</p></div>
+    </div>
   </div>
 </div>
 
 <!-- 2. Bis Kota -->
 <div id="Bis_Kota" class="programGroup">
+  <div class="programHeader">
+    <h2 class="programTitle">Bis Kota</h2>
+    <div class="reviewGrid">
+      <div class="reviewBox">
+        <span class="reviewLabel">Evaluasi</span>
+        <p class="reviewText">Kegiatan Bis Kota telah terlaksana dengan baik melalui pembelajaran bahasa Inggris yang dikemas secara praktik dan interaktif. Peserta didik mendapatkan kesempatan untuk mengenal, mempelajari, dan mempraktikkan bahasa Inggris secara langsung dengan bimbingan Pak Roni. Antusiasme peserta didik terlihat selama mengikuti kegiatan, meskipun kemampuan dan keberanian dalam menggunakan bahasa Inggris masih perlu terus ditingkatkan.</p>
+      </div>
+      <div class="reviewBox">
+        <span class="reviewLabel">Tindak Lanjut</span>
+        <p class="reviewText">Kegiatan Bis Kota akan terus dilaksanakan secara rutin dengan memberikan lebih banyak kesempatan kepada peserta didik untuk berlatih berbicara dan menggunakan bahasa Inggris dalam percakapan sederhana. Pembelajaran akan dikembangkan melalui praktik langsung, permainan edukatif, dan kegiatan interaktif agar peserta didik semakin percaya diri dan terbiasa menggunakan bahasa Inggris.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sectionSubHeader">📸 Dokumentasi Foto</div>
   <div class="photoGrid">
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Bis_Kota/foto_01.JPG')"><img class="photoThumb" src="assets/kurikulum/Bis_Kota/foto_01.JPG" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Bis_Kota/foto_02.JPG')"><img class="photoThumb" src="assets/kurikulum/Bis_Kota/foto_02.JPG" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Bis_Kota/foto_03.JPG')"><img class="photoThumb" src="assets/kurikulum/Bis_Kota/foto_03.JPG" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Bis_Kota/foto_04.JPG')"><img class="photoThumb" src="assets/kurikulum/Bis_Kota/foto_04.JPG" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Bis_Kota/foto_05.JPG')"><img class="photoThumb" src="assets/kurikulum/Bis_Kota/foto_05.JPG" alt="Dokumentasi"></div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Bis_Kota/foto_01.JPG', 'Pak Roni memandu peserta didik dalam kegiatan pembelajaran bahasa Inggris sebagai pengenalan kosakata dan ungkapan sederhana.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Bis_Kota/foto_01.JPG" alt="Pak Roni memandu pembelajaran bahasa Inggris"></div>
+      <div class="photoBody"><p class="photoDesc">Pak Roni memandu peserta didik dalam kegiatan pembelajaran bahasa Inggris sebagai pengenalan kosakata dan ungkapan sederhana.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Bis_Kota/foto_02.JPG', 'Praktik bahasa Inggris bersama Pak Roni untuk melatih kemampuan peserta didik dalam memahami dan menggunakan bahasa Inggris.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Bis_Kota/foto_02.JPG" alt="Praktik bahasa Inggris bersama Pak Roni"></div>
+      <div class="photoBody"><p class="photoDesc">Praktik bahasa Inggris bersama Pak Roni untuk melatih kemampuan peserta didik dalam memahami dan menggunakan bahasa Inggris.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Bis_Kota/foto_03.JPG', 'Peserta didik berbaris dengan tertib sebelum memulai rangkaian kegiatan Bis Kota.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Bis_Kota/foto_03.JPG" alt="Peserta didik berbaris sebelum kegiatan Bis Kota"></div>
+      <div class="photoBody"><p class="photoDesc">Peserta didik berbaris dengan tertib sebelum memulai rangkaian kegiatan Bis Kota.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Bis_Kota/foto_04.JPG', 'Pak Roni memberikan arahan dan contoh praktik bahasa Inggris secara langsung kepada peserta didik.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Bis_Kota/foto_04.JPG" alt="Pak Roni memberikan arahan praktik bahasa Inggris"></div>
+      <div class="photoBody"><p class="photoDesc">Pak Roni memberikan arahan dan contoh praktik bahasa Inggris secara langsung kepada peserta didik.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Bis_Kota/foto_05.JPG', 'Peserta didik mengikuti praktik bahasa Inggris dengan bimbingan Pak Roni untuk meningkatkan keberanian dan kepercayaan diri dalam berkomunikasi.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Bis_Kota/foto_05.JPG" alt="Peserta didik praktik bahasa Inggris bersama Pak Roni"></div>
+      <div class="photoBody"><p class="photoDesc">Peserta didik mengikuti praktik bahasa Inggris dengan bimbingan Pak Roni untuk meningkatkan keberanian dan kepercayaan diri dalam berkomunikasi.</p></div>
+    </div>
   </div>
 </div>
 
 <!-- 3. Kaca Bening Mari Dong -->
 <div id="Kaca_Bening_Mari_Dong" class="programGroup">
+  <div class="programHeader">
+    <h2 class="programTitle">Kaca Bening Mari Dong</h2>
+    <div class="reviewGrid">
+      <div class="reviewBox">
+        <span class="reviewLabel">Evaluasi</span>
+        <p class="reviewText">Kegiatan Kaca Bening Mari Dong telah terlaksana dengan baik melalui kegiatan membaca nyaring secara berkelompok yang didampingi oleh guru. Kegiatan ini mengintegrasikan kemampuan literasi dengan pembelajaran matematika serta cerita dongeng sehingga memberikan pengalaman belajar yang menyenangkan dan bermakna. Peserta didik menunjukkan antusiasme dalam membaca bersama, meskipun kelancaran membaca, pemahaman isi bacaan, dan keberanian menyampaikan kembali cerita masih perlu ditingkatkan.</p>
+      </div>
+      <div class="reviewBox">
+        <span class="reviewLabel">Tindak Lanjut</span>
+        <p class="reviewText">Kegiatan Kaca Bening Mari Dong akan terus dilaksanakan secara rutin melalui pembiasaan membaca nyaring secara bergiliran dan berkelompok dengan pendampingan guru. Bahan bacaan akan semakin divariasikan, mulai dari cerita dongeng hingga bacaan yang terintegrasi dengan pembelajaran matematika. Selain itu, peserta didik akan diberikan kesempatan untuk menceritakan kembali isi bacaan dan mengaitkannya dengan materi pembelajaran guna meningkatkan kemampuan literasi, numerasi, serta kepercayaan diri.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sectionSubHeader">📸 Dokumentasi Foto</div>
   <div class="photoGrid">
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kaca_Bening_Mari_Dong/foto_01.JPG')"><img class="photoThumb" src="assets/kurikulum/Kaca_Bening_Mari_Dong/foto_01.JPG" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kaca_Bening_Mari_Dong/foto_02.jpeg')"><img class="photoThumb" src="assets/kurikulum/Kaca_Bening_Mari_Dong/foto_02.jpeg" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kaca_Bening_Mari_Dong/foto_03.JPG')"><img class="photoThumb" src="assets/kurikulum/Kaca_Bening_Mari_Dong/foto_03.JPG" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kaca_Bening_Mari_Dong/foto_04.JPG')"><img class="photoThumb" src="assets/kurikulum/Kaca_Bening_Mari_Dong/foto_04.JPG" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kaca_Bening_Mari_Dong/foto_05.jpg')"><img class="photoThumb" src="assets/kurikulum/Kaca_Bening_Mari_Dong/foto_05.jpg" alt="Dokumentasi"></div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kaca_Bening_Mari_Dong/foto_01.JPG', 'Peserta didik melakukan pendataan dan pendaftaran buku bacaan kepada Bu Nurul sebelum mengikuti kegiatan membaca bersama.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Kaca_Bening_Mari_Dong/foto_01.JPG" alt="Pendataan buku bacaan kepada Bu Nurul"></div>
+      <div class="photoBody"><p class="photoDesc">Peserta didik melakukan pendataan dan pendaftaran buku bacaan kepada Bu Nurul sebelum mengikuti kegiatan membaca bersama.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kaca_Bening_Mari_Dong/foto_02.jpeg', 'Peserta didik membaca secara berkelompok dengan pendampingan guru melalui kegiatan membaca nyaring secara bergiliran.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Kaca_Bening_Mari_Dong/foto_02.jpeg" alt="Membaca berkelompok secara bergiliran"></div>
+      <div class="photoBody"><p class="photoDesc">Peserta didik membaca secara berkelompok dengan pendampingan guru melalui kegiatan membaca nyaring secara bergiliran.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kaca_Bening_Mari_Dong/foto_03.JPG', 'Suasana belajar kelompok saat peserta didik bergantian membacakan cerita dengan bimbingan dan arahan guru.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Kaca_Bening_Mari_Dong/foto_03.JPG" alt="Peserta didik bergantian membacakan cerita"></div>
+      <div class="photoBody"><p class="photoDesc">Suasana belajar kelompok saat peserta didik bergantian membacakan cerita dengan bimbingan dan arahan guru.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kaca_Bening_Mari_Dong/foto_04.JPG', 'Peserta didik mengikuti kegiatan membaca bersama dalam kelompok kecil untuk meningkatkan kelancaran dan pemahaman bacaan.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Kaca_Bening_Mari_Dong/foto_04.JPG" alt="Membaca bersama dalam kelompok kecil"></div>
+      <div class="photoBody"><p class="photoDesc">Peserta didik mengikuti kegiatan membaca bersama dalam kelompok kecil untuk meningkatkan kelancaran dan pemahaman bacaan.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Kaca_Bening_Mari_Dong/foto_05.jpg', 'Kegiatan membaca nyaring secara berkelompok berlangsung dengan penuh antusias sebagai upaya membangun kebiasaan literasi di lingkungan sekolah.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Kaca_Bening_Mari_Dong/foto_05.jpg" alt="Membaca nyaring berkelompok"></div>
+      <div class="photoBody"><p class="photoDesc">Kegiatan membaca nyaring secara berkelompok berlangsung dengan penuh antusias sebagai upaya membangun kebiasaan literasi di lingkungan sekolah.</p></div>
+    </div>
   </div>
 </div>
 
 <!-- 4. Adiwiyata -->
 <div id="Adiwiyata" class="programGroup">
+  <div class="programHeader">
+    <h2 class="programTitle">Adiwiyata</h2>
+    <div class="reviewGrid">
+      <div class="reviewBox">
+        <span class="reviewLabel">Evaluasi</span>
+        <p class="reviewText">Kegiatan Adiwiyata telah terlaksana dengan baik melalui berbagai aktivitas peduli lingkungan, seperti pemupukan tanaman, perawatan tumbuhan, pembersihan selokan, serta penanaman tanaman di lingkungan sekolah. Kegiatan ini melibatkan warga sekolah, komite, dan wali murid dalam upaya menjaga kebersihan serta keasrian lingkungan. Partisipasi berbagai pihak menunjukkan adanya kepedulian dan semangat gotong royong dalam menciptakan lingkungan sekolah yang bersih, sehat, dan nyaman. Namun, kesadaran dan kebiasaan menjaga kebersihan serta merawat tanaman masih perlu terus ditingkatkan.</p>
+      </div>
+      <div class="reviewBox">
+        <span class="reviewLabel">Tindak Lanjut</span>
+        <p class="reviewText">Kegiatan Adiwiyata akan terus dikembangkan melalui pembiasaan menjaga kebersihan lingkungan sekolah, perawatan tanaman secara berkala, pemupukan, serta penambahan berbagai jenis tanaman penghijauan dan tanaman produktif. Selain itu, kegiatan kerja bakti dan pembersihan saluran air akan dilaksanakan secara rutin dengan melibatkan peserta didik, guru, komite, dan wali murid agar lingkungan sekolah tetap bersih, sehat, hijau, dan nyaman untuk kegiatan belajar.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sectionSubHeader">📸 Dokumentasi Foto</div>
   <div class="photoGrid">
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Adiwiyata/foto_01.jpeg')"><img class="photoThumb" src="assets/kurikulum/Adiwiyata/foto_01.jpeg" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Adiwiyata/foto_02.jpeg')"><img class="photoThumb" src="assets/kurikulum/Adiwiyata/foto_02.jpeg" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Adiwiyata/foto_03.jpg')"><img class="photoThumb" src="assets/kurikulum/Adiwiyata/foto_03.jpg" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Adiwiyata/foto_04.jpeg')"><img class="photoThumb" src="assets/kurikulum/Adiwiyata/foto_04.jpeg" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Adiwiyata/foto_05.jpeg')"><img class="photoThumb" src="assets/kurikulum/Adiwiyata/foto_05.jpeg" alt="Dokumentasi"></div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Adiwiyata/foto_01.jpeg', 'Kegiatan pemupukan tanaman sebagai upaya menjaga kesuburan tanah dan mendukung pertumbuhan tanaman di lingkungan sekolah.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Adiwiyata/foto_01.jpeg" alt="Pemupukan tanaman di lingkungan sekolah"></div>
+      <div class="photoBody"><p class="photoDesc">Kegiatan pemupukan tanaman sebagai upaya menjaga kesuburan tanah dan mendukung pertumbuhan tanaman di lingkungan sekolah.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Adiwiyata/foto_02.jpeg', 'Komite sekolah dan wali murid melakukan perawatan serta pembersihan tanaman hias agar lingkungan sekolah tetap tertata, bersih, dan asri.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Adiwiyata/foto_02.jpeg" alt="Perawatan tanaman hias oleh komite dan wali murid"></div>
+      <div class="photoBody"><p class="photoDesc">Komite sekolah dan wali murid melakukan perawatan serta pembersihan tanaman hias agar lingkungan sekolah tetap tertata, bersih, dan asri.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Adiwiyata/foto_03.jpg', 'Kegiatan membersihkan selokan dari sampah dan kotoran untuk menjaga kelancaran saluran air serta kebersihan lingkungan sekolah.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Adiwiyata/foto_03.jpg" alt="Membersihkan selokan lingkungan sekolah"></div>
+      <div class="photoBody"><p class="photoDesc">Kegiatan membersihkan selokan dari sampah dan kotoran untuk menjaga kelancaran saluran air serta kebersihan lingkungan sekolah.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Adiwiyata/foto_04.jpeg', 'Penanaman pohon jeruk sebagai bagian dari upaya penghijauan sekaligus pengembangan tanaman produktif di lingkungan sekolah.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Adiwiyata/foto_04.jpeg" alt="Penanaman pohon jeruk"></div>
+      <div class="photoBody"><p class="photoDesc">Penanaman pohon jeruk sebagai bagian dari upaya penghijauan sekaligus pengembangan tanaman produktif di lingkungan sekolah.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Adiwiyata/foto_05.jpeg', 'Peserta didik bergotong royong menanam pohon pisang untuk menambah keanekaragaman tanaman dan menciptakan lingkungan sekolah yang lebih hijau.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Adiwiyata/foto_05.jpeg" alt="Peserta didik menanam pohon pisang"></div>
+      <div class="photoBody"><p class="photoDesc">Peserta didik bergotong royong menanam pohon pisang untuk menambah keanekaragaman tanaman dan menciptakan lingkungan sekolah yang lebih hijau.</p></div>
+    </div>
   </div>
 </div>
 
 <!-- 5. Jumat Bersih -->
 <div id="Jumat_Bersih" class="programGroup">
+  <div class="programHeader">
+    <h2 class="programTitle">Jumat Bersih</h2>
+    <div class="reviewGrid">
+      <div class="reviewBox">
+        <span class="reviewLabel">Evaluasi</span>
+        <p class="reviewText">Kegiatan Jumat Bersih telah terlaksana dengan baik melalui berbagai aktivitas menjaga kebersihan dan kelestarian lingkungan sekolah, seperti pemanenan pupuk organik, pembersihan rumput liar, perawatan area tanaman, serta pembersihan selokan. Peserta didik dan guru berpartisipasi aktif dalam kegiatan gotong royong. Kegiatan ini membantu menumbuhkan kepedulian, tanggung jawab, dan kebiasaan menjaga kebersihan lingkungan. Namun, konsistensi dalam menjaga kebersihan dan merawat lingkungan sekolah masih perlu ditingkatkan.</p>
+      </div>
+      <div class="reviewBox">
+        <span class="reviewLabel">Tindak Lanjut</span>
+        <p class="reviewText">Kegiatan Jumat Bersih akan terus dilaksanakan secara rutin dengan melibatkan seluruh warga sekolah. Kegiatan akan difokuskan pada pembersihan halaman, pencabutan rumput liar, perawatan taman, pengelolaan pupuk organik, serta pembersihan saluran air. Selain itu, peserta didik akan terus dibiasakan menjaga kebersihan lingkungan sekolah agar tercipta suasana belajar yang bersih, sehat, hijau, dan nyaman.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sectionSubHeader">📸 Dokumentasi Foto</div>
   <div class="photoGrid">
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Jumat_Bersih/foto_01.jpeg')"><img class="photoThumb" src="assets/kurikulum/Jumat_Bersih/foto_01.jpeg" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Jumat_Bersih/foto_02.jpeg')"><img class="photoThumb" src="assets/kurikulum/Jumat_Bersih/foto_02.jpeg" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Jumat_Bersih/foto_03.jpeg')"><img class="photoThumb" src="assets/kurikulum/Jumat_Bersih/foto_03.jpeg" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Jumat_Bersih/foto_04.jpg')"><img class="photoThumb" src="assets/kurikulum/Jumat_Bersih/foto_04.jpg" alt="Dokumentasi"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Jumat_Bersih/foto_05.jpg')"><img class="photoThumb" src="assets/kurikulum/Jumat_Bersih/foto_05.jpg" alt="Dokumentasi"></div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Jumat_Bersih/foto_01.jpeg', 'Kegiatan pemanenan pupuk organik hasil pengolahan kompos sebagai bentuk pemanfaatan sampah organik dan dukungan terhadap lingkungan sekolah yang berkelanjutan.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Jumat_Bersih/foto_01.jpeg" alt="Pemanenan pupuk organik kompos"></div>
+      <div class="photoBody"><p class="photoDesc">Kegiatan pemanenan pupuk organik hasil pengolahan kompos sebagai bentuk pemanfaatan sampah organik dan dukungan terhadap lingkungan sekolah yang berkelanjutan.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Jumat_Bersih/foto_02.jpeg', 'Peserta didik bergotong royong mencabut rumput liar di area taman agar tanaman tetap terawat dan lingkungan terlihat rapi.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Jumat_Bersih/foto_02.jpeg" alt="Peserta didik mencabut rumput liar di taman"></div>
+      <div class="photoBody"><p class="photoDesc">Peserta didik bergotong royong mencabut rumput liar di area taman agar tanaman tetap terawat dan lingkungan terlihat rapi.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Jumat_Bersih/foto_03.jpeg', 'Kegiatan membersihkan gulma di sekitar area tanaman untuk menjaga kesuburan dan keindahan lingkungan sekolah.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Jumat_Bersih/foto_03.jpeg" alt="Membersihkan gulma di sekitar tanaman"></div>
+      <div class="photoBody"><p class="photoDesc">Kegiatan membersihkan gulma di sekitar area tanaman untuk menjaga kesuburan dan keindahan lingkungan sekolah.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Jumat_Bersih/foto_04.jpg', 'Peserta didik melakukan kerja bakti membersihkan selokan guna menjaga kelancaran saluran air dan mencegah penumpukan sampah.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Jumat_Bersih/foto_04.jpg" alt="Kerja bakti membersihkan selokan"></div>
+      <div class="photoBody"><p class="photoDesc">Peserta didik melakukan kerja bakti membersihkan selokan guna menjaga kelancaran saluran air dan mencegah penumpukan sampah.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Jumat_Bersih/foto_05.jpg', 'Guru bersama peserta didik bekerja sama mencabut rumput liar sebagai wujud kebersamaan dan kepedulian terhadap kebersihan lingkungan sekolah.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Jumat_Bersih/foto_05.jpg" alt="Guru dan peserta didik mencabut rumput liar"></div>
+      <div class="photoBody"><p class="photoDesc">Guru bersama peserta didik bekerja sama mencabut rumput liar sebagai wujud kebersamaan dan kepedulian terhadap kebersihan lingkungan sekolah.</p></div>
+    </div>
   </div>
 </div>
 
 <!-- 6. Pramuka -->
 <div id="Pramuka" class="programGroup">
+  <div class="programHeader">
+    <h2 class="programTitle">Pramuka</h2>
+    <div class="reviewGrid">
+      <div class="reviewBox">
+        <span class="reviewLabel">Evaluasi</span>
+        <p class="reviewText">Kegiatan Pramuka telah dilaksanakan secara rutin setiap hari Rabu dengan berbagai aktivitas yang mendukung pembentukan karakter, kedisiplinan, tanggung jawab, kemandirian, dan jiwa kepemimpinan peserta didik. Kegiatan meliputi latihan kepramukaan, latihan upacara, kegiatan sosial berupa pemberian donasi, serta pembinaan untuk mengikuti penempuhan Pramuka Garuda. Secara umum, kegiatan berjalan dengan baik dan mendapatkan antusiasme peserta didik. Namun, keterampilan kepramukaan, kedisiplinan, dan penerapan nilai-nilai Dasa Darma masih perlu terus ditingkatkan.</p>
+      </div>
+      <div class="reviewBox">
+        <span class="reviewLabel">Tindak Lanjut</span>
+        <p class="reviewText">Kegiatan Pramuka akan terus dilaksanakan setiap hari Rabu secara terjadwal dan berkesinambungan. Materi latihan akan dikembangkan melalui kegiatan keterampilan kepramukaan, latihan baris-berbaris, upacara, kegiatan sosial, serta pembinaan peserta didik yang akan mengikuti penempuhan Pramuka Garuda. Selain itu, evaluasi rutin akan dilakukan untuk meningkatkan kedisiplinan, kemandirian, kerja sama, dan tanggung jawab peserta didik dalam kehidupan sehari-hari.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sectionSubHeader">📸 Dokumentasi Foto</div>
   <div class="photoGrid">
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Pramuka/foto_01.jpg')"><img class="photoThumb" src="assets/kurikulum/Pramuka/foto_01.jpg" alt="Dokumentasi Pramuka 1"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Pramuka/foto_02.jpg')"><img class="photoThumb" src="assets/kurikulum/Pramuka/foto_02.jpg" alt="Dokumentasi Pramuka 2"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Pramuka/foto_03.jpg')"><img class="photoThumb" src="assets/kurikulum/Pramuka/foto_03.jpg" alt="Dokumentasi Pramuka 3"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Pramuka/foto_04.jpg')"><img class="photoThumb" src="assets/kurikulum/Pramuka/foto_04.jpg" alt="Dokumentasi Pramuka 4"></div>
-    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Pramuka/foto_05.jpg')"><img class="photoThumb" src="assets/kurikulum/Pramuka/foto_05.jpg" alt="Dokumentasi Pramuka 5"></div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Pramuka/foto_01.jpg', 'Kegiatan pemberian donasi kepada peserta didik sebagai bentuk kepedulian sosial dan penanaman nilai kebersamaan dalam kegiatan kepramukaan.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Pramuka/foto_01.jpg" alt="Pemberian donasi dalam kegiatan kepramukaan"></div>
+      <div class="photoBody"><p class="photoDesc">Kegiatan pemberian donasi kepada peserta didik sebagai bentuk kepedulian sosial dan penanaman nilai kebersamaan dalam kegiatan kepramukaan.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Pramuka/foto_02.jpg', 'Penyerahan bantuan kepada anak-anak sebagai wujud nyata pengamalan nilai kepedulian dan semangat berbagi dalam Gerakan Pramuka.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Pramuka/foto_02.jpg" alt="Penyerahan bantuan dalam Gerakan Pramuka"></div>
+      <div class="photoBody"><p class="photoDesc">Penyerahan bantuan kepada anak-anak sebagai wujud nyata pengamalan nilai kepedulian dan semangat berbagi dalam Gerakan Pramuka.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Pramuka/foto_03.jpg', 'Pelaksanaan upacara kepramukaan sebagai sarana membentuk kedisiplinan, tanggung jawab, dan rasa cinta terhadap Gerakan Pramuka.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Pramuka/foto_03.jpg" alt="Pelaksanaan upacara kepramukaan"></div>
+      <div class="photoBody"><p class="photoDesc">Pelaksanaan upacara kepramukaan sebagai sarana membentuk kedisiplinan, tanggung jawab, dan rasa cinta terhadap Gerakan Pramuka.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Pramuka/foto_04.jpg', 'Peserta didik mengikuti latihan upacara kepramukaan untuk meningkatkan kekompakan, ketertiban, dan keterampilan dalam menjalankan tata upacara.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Pramuka/foto_04.jpg" alt="Latihan upacara kepramukaan"></div>
+      <div class="photoBody"><p class="photoDesc">Peserta didik mengikuti latihan upacara kepramukaan untuk meningkatkan kekompakan, ketertiban, dan keterampilan dalam menjalankan tata upacara.</p></div>
+    </div>
+    <div class="photoCard" onclick="openLightbox('assets/kurikulum/Pramuka/foto_05.jpg', 'Dokumentasi peserta didik dalam kegiatan penempuhan Pramuka Garuda sebagai bentuk pencapaian atas proses pembinaan, keterampilan, dan pengamalan nilai-nilai kepramukaan.')">
+      <div class="photoThumbWrapper"><img class="photoThumb" src="assets/kurikulum/Pramuka/foto_05.jpg" alt="Kegiatan penempuhan Pramuka Garuda"></div>
+      <div class="photoBody"><p class="photoDesc">Dokumentasi peserta didik dalam kegiatan penempuhan Pramuka Garuda sebagai bentuk pencapaian atas proses pembinaan, keterampilan, dan pengamalan nilai-nilai kepramukaan.</p></div>
+    </div>
   </div>
 </div>
 
 <!-- Lightbox Modal Viewer -->
 <div id="lightboxModal" class="lightbox" onclick="closeLightbox()">
-  <button class="lightboxClose" onclick="closeLightbox()">&times;</button>
-  <img id="lightboxImg" class="lightboxContent" src="" alt="Zoom Image">
+  <button class="lightboxClose" type="button" onclick="closeLightbox()" aria-label="Tutup">&times;</button>
+  <img id="lightboxImg" class="lightboxContent" src="" alt="Zoom Image" onclick="event.stopPropagation()">
+  <div class="lightboxMeta" onclick="event.stopPropagation()">
+    <p id="lightboxDescText" class="lightboxDesc"></p>
+  </div>
 </div>
 
 <div class="actionRow">
@@ -134,17 +327,27 @@ function switchProgram(programId, btnElement) {
   btnElement.classList.add('active');
 }
 
-// Fungsi Lightbox Fullscreen Gambar
-function openLightbox(imgSrc) {
+// Fungsi Lightbox Fullscreen Gambar + Deskripsi
+function openLightbox(imgSrc, descText) {
   const modal = document.getElementById('lightboxModal');
   const img = document.getElementById('lightboxImg');
+  const desc = document.getElementById('lightboxDescText');
   img.src = imgSrc;
+  desc.innerText = descText || '';
   modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
 }
 
 function closeLightbox() {
   const modal = document.getElementById('lightboxModal');
   modal.classList.remove('active');
+  document.body.style.overflow = '';
 }
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeLightbox();
+  }
+});
 </script>
 <script src="script.js"></script></body></html>
