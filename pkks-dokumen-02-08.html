@@ -8,9 +8,9 @@
 
 .displayBox{background:white;border:1px solid #cbd5e1;border-radius:20px;padding:24px;box-shadow:0 10px 25px #0f172a0a}.displayHeader{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;border-bottom:2px solid #e2e8f0;padding-bottom:12px}.displayTitle{font-size:20px;font-weight:800;color:#0f172a;margin:0}.modeBadge{display:inline-block;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#ecfdf5;color:#087f68;border:1px solid #a7f3d0}
 
-.pdfGrid{display:grid;grid-template-columns:1fr;gap:20px}.pdfGrid.double{grid-template-columns:repeat(auto-fit,minmax(450px,1fr))}.pdfCard{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px}.pdfCard h4{margin:0 0 12px;color:#087f68;font-size:16px;font-weight:700}.pdfContainer{width:100%;height:75vh;min-height:550px;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;background:white}.pdfViewer{width:100%;height:100%;border:none}
+.pdfGrid{display:grid;grid-template-columns:1fr;gap:20px}.pdfGrid.double{grid-template-columns:repeat(auto-fit,minmax(450px,1fr))}.pdfCard{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px}.pdfCardHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.pdfCard h4{margin:0;color:#087f68;font-size:16px;font-weight:700}.pdfContainer{width:100%;height:75vh;min-height:550px;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;background:white}.pdfViewer{width:100%;height:100%;border:none}
 
-.placeholderBox{background:#f8fafc;border:1.5px dashed #94a3b8;border-radius:14px;padding:28px 22px;text-align:center;color:#334155}.placeholderBadge{display:inline-block;background:#fef3c7;color:#92400e;font-weight:700;font-size:12px;padding:4px 12px;border-radius:999px;margin-bottom:10px}.placeholderTitle{font:800 18px Manrope,sans-serif;color:#0f172a;margin:0 0 8px}.placeholderDesc{margin:0 auto 14px;max-width:680px;font-size:14px;line-height:1.65;color:#64748b}.pathCode{display:inline-block;background:#e2e8f0;color:#0f172a;padding:4px 10px;border-radius:8px;font-size:13px;font-family:monospace;margin-bottom:14px}
+.btnOpen{display:inline-block;padding:6px 12px;border-radius:8px;background:#087f68;color:white;text-decoration:none;font-weight:700;font-size:12px}.btnOpen:hover{background:#066552}
 
 .actionRow{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.actionLink{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:700;background:#087f68;color:white;font-size:14px}.actionLink.secondary{background:#eef2f7;color:#334155}@media(max-width:768px){.modeBtn{width:100%;justify-content:center}.pdfGrid.double{grid-template-columns:1fr}}
 </style></head><body><div class="announcement"><span>✦ SDN 01 DEMANGAN</span><span>Smart School • Karakter • Prestasi</span></div><header><div class="nav"><a class="brand" href="index.html"><span class="brandMark"><img alt="Logo SDN 01 Demangan" src="assets/logo.jpg"></span><div><b>SDN 01 DEMANGAN</b><small>SMART SCHOOL</small></div></a><button id="menu">☰</button><nav class="siteNav"><a data-page="home" href="index.html">Home</a><a data-page="profil" href="profil.html">Profil</a><a data-page="program" href="index.html">Program</a><a data-page="ekstrakurikuler" href="ekstrakurikuler.html">Ekstrakurikuler</a><a data-page="berita" href="berita.html">Berita</a><a data-page="prestasi" href="prestasi.html">Prestasi</a><a class="active" data-page="pkks" href="pkks.html">PKKS</a><a data-page="galeri" href="galeri.html">Galeri</a><a data-page="pengaduan" href="layanan-pengaduan.html">Layanan Pengaduan dan Aspirasi</a></nav><a class="navbtn" href="kontak.html">Kontak ↗</a></div></header><main><section class="pkksWrap"><div class="crumb"><a href="index.html">Beranda</a> / <a href="pkks.html">PKKS</a> / <a href="pkks-02-kepemimpinan-pembelajaran.html">Kepemimpinan Pembelajaran</a> / 02.8</div><div class="pageEyebrow">PKKS · Komponen 02</div><h1 class="pageTitle">Best Practice, Artikel, atau Karya Ilmiah Guru</h1><p class="pageLead">Pilih jenis dokumen di bawah ini, lalu pilih nama guru untuk membuka berkas <strong>Template Best Practice</strong> atau <strong>Makalah / Laporan Best Practice</strong>.</p>
@@ -86,34 +86,42 @@ const templateData = {
 const laporanData = {
   k1: {
     name: 'Sri Lestari, S.Pd,AUD (Guru Kelas 1)',
+    double: false,
     items: [{ title: 'Makalah / Laporan Best Practice Guru Kelas 1', file: 'assets/laporan-best-practice/laporan-best-practice-kelas1.pdf' }]
   },
   k2: {
     name: 'Sutanti Juliani, S.Pd (Guru Kelas 2)',
+    double: false,
     items: [{ title: 'Makalah / Laporan Best Practice Guru Kelas 2', file: 'assets/laporan-best-practice/laporan-best-practice-kelas2.pdf' }]
   },
   k3: {
     name: 'Misini, S.Pd (Guru Kelas 3)',
+    double: false,
     items: [{ title: 'Makalah / Laporan Best Practice Guru Kelas 3', file: 'assets/laporan-best-practice/laporan-best-practice-kelas3.pdf' }]
   },
   k4: {
     name: 'Rafiq Nurhanaping, S.Pd (Guru Kelas 4)',
+    double: false,
     items: [{ title: 'Makalah / Laporan Best Practice Guru Kelas 4', file: 'assets/laporan-best-practice/laporan-best-practice-kelas4.pdf' }]
   },
   k5: {
     name: 'Erna Agustina, S.Pd (Guru Kelas 5)',
+    double: false,
     items: [{ title: 'Makalah / Laporan Best Practice Guru Kelas 5', file: 'assets/laporan-best-practice/laporan-best-practice-kelas5.pdf' }]
   },
   roni: {
     name: 'Mukhlis Syahrnni, S.Pd.SD (Guru Kelas 6)',
+    double: false,
     items: [{ title: 'Makalah / Laporan Best Practice Guru Kelas 6', file: 'assets/laporan-best-practice/laporan-best-practice-pak-roni.pdf' }]
   },
   agama: {
     name: "Mar'atush Sholicha, S.Pd.I (Guru Agama Islam)",
+    double: false,
     items: [{ title: 'Makalah / Laporan Best Practice Guru Agama Islam', file: 'assets/laporan-best-practice/laporan-best-practice-agama.pdf' }]
   },
   bian: {
     name: 'Resbian, S.Pd (Guru PJOK)',
+    double: false,
     items: [{ title: 'Makalah / Laporan Best Practice Guru PJOK (Pak Bian)', file: 'assets/laporan-best-practice/laporan-best-practice-pak-bian.pdf' }]
   }
 };
@@ -131,46 +139,30 @@ function buildViewerUrl(fileUrl) {
 
 function renderContent() {
   const container = document.getElementById('contentArea');
+  const activeSource = currentMode === 'template' ? templateData : laporanData;
+  const badgeLabel = currentMode === 'template' ? 'Template Best Practice' : 'Makalah / Laporan Best Practice';
+  const item = activeSource[currentTeacher];
 
-  if (currentMode === 'template') {
-    const item = templateData[currentTeacher];
-    let html = `<div class="displayHeader">
-      <h2 class="displayTitle">${item.name}</h2>
-      <span class="modeBadge">Template Best Practice</span>
-    </div>`;
-    html += `<div class="pdfGrid ${item.double ? 'double' : ''}">`;
-
-    item.items.forEach(w => {
-      const viewerUrl = buildViewerUrl(w.file);
-      html += `<div class="pdfCard">
-        <h4>${w.title}</h4>
-        <div class="pdfContainer">
-          <iframe class="pdfViewer" src="${viewerUrl}" type="application/pdf" title="${w.title}"></iframe>
-        </div>
-      </div>`;
-    });
-
-    html += `</div>`;
-    container.innerHTML = html;
-    return;
-  }
-
-  const lap = laporanData[currentTeacher];
   let html = `<div class="displayHeader">
-    <h2 class="displayTitle">${lap.name}</h2>
-    <span class="modeBadge">Makalah / Laporan Best Practice</span>
+    <h2 class="displayTitle">${item.name}</h2>
+    <span class="modeBadge">${badgeLabel}</span>
   </div>`;
+  html += `<div class="pdfGrid ${item.double ? 'double' : ''}">`;
 
-  lap.items.forEach(w => {
-    html += `<div class="placeholderBox">
-      <span class="placeholderBadge">Belum Diunggah · Rumah Dokumen Siap</span>
-      <h3 class="placeholderTitle">${w.title}</h3>
-      <p class="placeholderDesc">Wadah berkas makalah atau laporan best practice untuk <strong>${lap.name}</strong> sudah disiapkan. Silakan unggah file PDF ke folder berikut agar otomatis tampil di halaman ini:</p>
-      <div class="pathCode">${w.file}</div>
-      <div><a class="actionLink" href="${w.file}" target="_blank">Cek File PDF ↗</a></div>
+  item.items.forEach(w => {
+    const viewerUrl = buildViewerUrl(w.file);
+    html += `<div class="pdfCard">
+      <div class="pdfCardHead">
+        <h4>${w.title}</h4>
+        <a class="btnOpen" href="${w.file}" target="_blank">Buka PDF ↗</a>
+      </div>
+      <div class="pdfContainer">
+        <iframe class="pdfViewer" src="${viewerUrl}" type="application/pdf" title="${w.title}"></iframe>
+      </div>
     </div>`;
   });
 
+  html += `</div>`;
   container.innerHTML = html;
 }
 
